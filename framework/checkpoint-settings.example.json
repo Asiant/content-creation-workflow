@@ -1,0 +1,6 @@
+{
+  "storage_mode": "local-only",
+  "destination_folder_id": null,
+  "local_working_directory": "ideas",
+  "temporary_staging_directory": ".checkpoint-staging"
+}

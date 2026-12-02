@@ -30,6 +30,7 @@ For natural-language prompts to give a coding agent or Arena, including start an
 
 Run from the team root. Python, PyYAML and openpyxl are required.
 
+- Experimental offline checkpoints and Arena Drive orchestration: `framework/docs/drive-checkpoints.md`.
 - Parent command reference: `framework/docs/idea-commands.md`.
 - Fresh-video candidate reference: `framework/docs/video-candidate-commands.md`. This covers supervised POC use, not hardened production deployment.
 - Tests: `python3 -m unittest discover -s framework/tests -v`.

@@ -14,6 +14,8 @@
 # Never include user ideas, configurable storage settings or credentials.
 /ideas/
 /framework/settings.json
+/framework/checkpoint-settings.json
+/.checkpoint-staging/
 .env
 .env.*
 *.pem

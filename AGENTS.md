@@ -25,4 +25,4 @@ See `framework/docs/idea-commands.md` and `framework/docs/video-candidate-comman
 
 This workspace currently has no Git repository. Retained historical proposals and approvals are not safely recoverable from Git; do not delete them on that assumption. Do not rewrite approved pinned artifacts or their receipts, adopt or migrate an existing idea, or modify a real idea without the relevant explicit permission. Historical files may mention paths that preceded the framework reorganization; use current command references for operational paths.
 
-For real work the user arranges and verifies consistent backups of the complete idea and its media. Hashes and backup reminders are not backups.
+For real work the user arranges and verifies consistent backups of the complete idea and its media. Experimental offline checkpoints and Arena Drive orchestration are described in `framework/docs/drive-checkpoints.md`; they do not change approval gates. Hashes and backup reminders are not backups.
