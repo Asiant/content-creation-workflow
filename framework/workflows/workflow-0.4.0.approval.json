@@ -1,0 +1,20 @@
+{
+  "source": "Original shared team-design database approval event, preserved before its removal",
+  "graph_sha256": "a4ee9d10177013e5a7dfd9f584f42502ffaec2716b161e2f338a336579568891",
+  "event": {
+    "id": 27,
+    "run_id": "team-design",
+    "event_type": "decision",
+    "step": "Abstracted idea workflow graph and guidance",
+    "actor": "channel-leader",
+    "decision": "approved",
+    "artifact": "workflow-versions/workflow-0.4.0.yaml",
+    "artifact_version": "0.4.0",
+    "next_step": null,
+    "occurred_at": "2026-11-28T17:19:15.073124+00:00",
+    "occurred_date": "2026-11-28",
+    "details": "Leader approved graph v0.4.0 and its pinned guidance as basis for implementation. Approved graph SHA-256: a4ee9d10177013e5a7dfd9f584f42502ffaec2716b161e2f338a336579568891. Guidance SHA-256: d201d2dac3c902ccb87318b05fc0113032495032100d849193a3f6202942d817. Graph is not yet runnable pending implementation and tests.",
+    "source": "local",
+    "import_key": null
+  }
+}

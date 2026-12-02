@@ -1,0 +1,10 @@
+{
+  "decision": "approved",
+  "actor": "channel-leader",
+  "recorded_at_utc": "2026-11-28T19:12:24.076798+00:00",
+  "source_proposal": "workflow/footage-visual-assets-specialist-proposal.md",
+  "source_proposal_sha256": "792f93442f826231c95770855dc3461eb084ec499ab56a7af6a9e4ba602d1db1",
+  "approved_persona": "personas/footage-visual-assets-specialist.md",
+  "approved_persona_sha256": "54155661efb0b60aa6e3c0bca4c605d274e28c5c4e2b0811e35233a2980ccfb9",
+  "scope": "Footage and Visual Assets Specialist persona and proposed checkpoint; graph and implementation require separate review."
+}

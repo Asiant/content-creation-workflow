@@ -1,0 +1,10 @@
+{
+  "decision": "approved",
+  "actor": "channel-leader",
+  "recorded_at_utc": "2026-11-28T18:28:04.233589+00:00",
+  "source_proposal": "workflow/content-ideator-proposal.md",
+  "source_proposal_sha256": "bf277b51f21949beb27d92850abbb7a4e609e6c79cb1856e09192ee85b323b5d",
+  "approved_persona": "personas/content-ideator.md",
+  "approved_persona_sha256": "e7e07a74d5fab1d3579f940a2e8cf5e33d4b746c71b149799460d90184e5c4f9",
+  "scope": "Persona and proposed checkpoint; workflow graph and implementation require separate review."
+}

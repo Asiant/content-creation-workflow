@@ -1,0 +1,10 @@
+{
+  "decision": "approved",
+  "actor": "channel-leader",
+  "recorded_at_utc": "2026-11-28T19:19:27.795262+00:00",
+  "source_proposal": "workflow/performance-analyst-proposal.md",
+  "source_proposal_sha256": "8a908706ab00e5301f885152097c340a981a2cb32af98f4bbb875349ef23dbaf",
+  "approved_persona": "personas/performance-analyst.md",
+  "approved_persona_sha256": "e920d9ecf5f6a10b8f446285781d4c8f80056c95c8e7e52a0243b0755ecf132c",
+  "scope": "Performance Analyst persona and proposed checkpoint; graph and implementation require separate review."
+}

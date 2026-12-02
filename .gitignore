@@ -1,0 +1,38 @@
+# Keep the repository limited to text-based framework files.
+# Ignore by default, re-include directories and selected textual formats.
+*
+!*/
+!*.md
+!*.py
+!*.yaml
+!*.yml
+!*.json
+!*.toml
+!*.txt
+!.gitignore
+
+# Never include user ideas, configurable storage settings or credentials.
+/ideas/
+/framework/settings.json
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Generated content and local runtime state.
+__pycache__/
+.pytest_cache/
+.cache/
+.venv/
+node_modules/
+build/
+dist/
+*.pyc
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.tmp

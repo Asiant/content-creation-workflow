@@ -1,0 +1,10 @@
+{
+  "decision": "approved",
+  "actor": "channel-leader",
+  "recorded_at_utc": "2026-11-28T19:15:33.534389+00:00",
+  "source_proposal": "workflow/video-researcher-proposal.md",
+  "source_proposal_sha256": "db133894413c0529f92847dca140c71dbf848cf73d7afe2a2eff94fa9018f753",
+  "approved_persona": "personas/video-researcher.md",
+  "approved_persona_sha256": "78e478b83186e8fc7f0c25d110c17fb608d8ddc015d64b81c8ea9eb3b035ae40",
+  "scope": "Video Researcher persona and proposed checkpoint; graph and implementation require separate review."
+}

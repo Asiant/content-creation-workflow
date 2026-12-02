@@ -1,0 +1,10 @@
+{
+  "decision": "approved",
+  "actor": "channel-leader",
+  "recorded_at_utc": "2026-11-28T19:16:54.765197+00:00",
+  "source_proposal": "workflow/production-planner-proposal.md",
+  "source_proposal_sha256": "d25f5bc219a2f2f21231b939807cdc2f052beb6dbcb2914ef0f013bcda51d5d2",
+  "approved_persona": "personas/production-planner.md",
+  "approved_persona_sha256": "21c66e35eb2fb97a0cfaf6e7ece756cb79c492118e192d95622430b1d1dd3803",
+  "scope": "Production Planner persona and proposed checkpoint; graph and implementation require separate review."
+}

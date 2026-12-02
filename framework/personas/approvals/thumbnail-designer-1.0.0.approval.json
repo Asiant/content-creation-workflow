@@ -1,0 +1,10 @@
+{
+  "decision": "approved",
+  "actor": "channel-leader",
+  "recorded_at_utc": "2026-11-28T19:10:36.650580+00:00",
+  "source_proposal": "workflow/thumbnail-designer-proposal.md",
+  "source_proposal_sha256": "a24e997b325ab0cf892dae573cb8788c6411d465567393495f1d6d3bb4452f5d",
+  "approved_persona": "personas/thumbnail-designer.md",
+  "approved_persona_sha256": "fc265cd17c71bc845c16f76b5c977fe6663e3aa776907605980f3e4f1fff06e1",
+  "scope": "Thumbnail Designer persona and proposed checkpoint; graph and implementation require separate review."
+}

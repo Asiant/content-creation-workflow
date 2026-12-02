@@ -1,0 +1,15 @@
+{
+  "source": "Leader approval in this conversation; graph approval record, not a database event",
+  "graph_sha256": "73891852d00d80fe43fdf6dfb09892a4b295c90352f5333cb13744c7c26cfc08",
+  "event": {
+    "id": "approval-v0.5.0",
+    "event_type": "decision",
+    "decision": "approved",
+    "actor": "channel-leader",
+    "artifact": "workflow-versions/workflow-0.5.0.yaml",
+    "artifact_version": "0.5.0",
+    "occurred_at": "2026-11-28T18:29:23.304115+00:00",
+    "details": "Leader approved graph and pinned guidance as basis for implementation. Graph SHA-256: 73891852d00d80fe43fdf6dfb09892a4b295c90352f5333cb13744c7c26cfc08. Guidance SHA-256: 9797892400b219e5ea3f61dec76cee0e38ca7940d65d041aabea9f0c2b084d31. Draft SHA-256: e89e526f3cfb4df70d1acaaf866fce5e8ad0beb5d3eb39b35306fb89a3926d87.",
+    "scope": "framework-design"
+  }
+}

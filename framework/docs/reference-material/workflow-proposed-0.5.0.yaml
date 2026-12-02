@@ -1,0 +1,343 @@
+# PROPOSED v0.5.0 — not approved or implemented.
+# Guidance paths are relative to this graph and pinned by hash.
+workflow:
+  id: youtube-channel-launch
+  version: 0.5.0
+  status: proposed
+  description: Human-led strategy and branding with manually triggered, repeatable ideation.
+  artifact_root: idea_directory
+  entry_steps:
+  - initial_channel_brief
+  guidance:
+    path: guidance-proposals/workflow-guidance-0.5.0.md
+    sha256: 9797892400b219e5ea3f61dec76cee0e38ca7940d65d041aabea9f0c2b084d31
+    path_base: graph_directory
+    required: true
+policies:
+  approval:
+    required_for_all_runnable_steps: true
+    decision_maker: channel-leader
+    scope: exact_submitted_artifact_version_and_review_item_where_applicable
+    silence_is_approval: false
+    preserve_prior_versions_and_decisions: true
+  decisions:
+    approved: follow_approved_successors_with_prerequisites_satisfied
+    changes_requested: revise_same_step_and_resubmit
+    rejected: pause_and_request_leader_direction
+    revisit: validate_target_prerequisites_then_revisit
+    paused: pause_until_explicit_resume
+  revisit:
+    allowed_targets: any_runnable_step
+    check_target_prerequisites: true
+    if_prerequisites_missing: block_and_show_missing_prerequisites
+    mark_transitive_dependents: needs_review
+    keep_original_approvals_and_outputs: true
+    downstream_reuse: explicit_reaffirmation_or_new_approval_after_review
+    after_target_approved: follow_normal_approved_transitions
+  parallel_steps:
+    supported_by_graph: true
+    successors_require_prerequisites_and_approval: true
+    current_graph: sequential
+  branding_reviews:
+    channel_name:
+      selected_value_required: true
+      selection_source: submitted_shortlist
+      record_shortlist_version: true
+      account_creation_authorized: false
+    channel_copy:
+      required_items:
+      - short_description
+      - long_description
+      - banner_tagline
+      explicit_decision_per_item: true
+      record_source_version_and_content_hash: true
+      all_items_approved_to_advance: true
+      changed_item_requires_new_approval: true
+      carry_forward_requires_identical_content_hash: true
+      carry_forward_requires_explicit_event: true
+      retain_original_approval_and_source: true
+      no_implicit_whole_document_approval: true
+    final_package:
+      manifest_components:
+      - brand_direction
+      - selected_name
+      - each_copy_item
+      - visual_direction
+      - logo
+      - banner
+      exact_approved_versions_and_hashes_required: true
+      separate_leader_approval_required: true
+      account_creation_authorized: false
+      publication_authorized: false
+  logging:
+    destination: workflow.db
+    record:
+    - submission
+    - human_decision
+    - transition
+    - dependency_review
+    - pause
+    - resume
+    location: idea_directory
+    snapshot_location: idea_directory
+    pinned_graph_location: idea_directory
+    graph_approval_provenance_required: true
+  ideation_rounds:
+    activation: leader_triggered
+    max_active_rounds_per_idea: 1
+    retain_prior_rounds_and_submissions: true
+    new_round_requires_explicit_leader_request: true
+    revisions_preserve_previous_snapshots: true
+    upstream_revisit_flags_dependent_selections_for_review: true
+    selection_is_not_production_or_publication_approval: true
+steps:
+  initial_channel_brief:
+    type: runnable
+    role: channel-strategist
+    purpose: Create an initial brief to guide research, not the final strategy.
+    prerequisites: []
+    inputs:
+    - Leader's channel goals, interests, audience ideas, and constraints.
+    output:
+      artifact: 01-strategy/initial-brief.md
+      version_required: true
+    approval_question: Is this brief an acceptable starting point for research?
+    approved_next:
+    - audience_research
+  audience_research:
+    type: runnable
+    role: audience-researcher
+    prerequisites:
+    - initial_channel_brief
+    inputs:
+    - Approved initial channel brief.
+    - Relevant assumptions, if available.
+    output:
+      artifact: 02-research/audience-researcher-research-findings.md
+      version_required: true
+    approval_question: Are these audience findings ready for downstream use?
+    approved_next:
+    - competitor_research
+  competitor_research:
+    type: runnable
+    role: competitor-researcher
+    prerequisites:
+    - initial_channel_brief
+    - audience_research
+    inputs:
+    - Approved initial channel brief.
+    - Approved audience research findings.
+    output:
+      artifact: 02-research/competitor-researcher-research-findings.md
+      version_required: true
+    approval_question: Are these competitor findings ready for downstream use?
+    approved_next:
+    - topic_search_research
+  topic_search_research:
+    type: runnable
+    role: youtube-topic-search-researcher
+    prerequisites:
+    - initial_channel_brief
+    - audience_research
+    - competitor_research
+    inputs:
+    - Approved initial channel brief.
+    - Approved audience and competitor research findings.
+    output:
+      artifact: 02-research/youtube-topic-search-researcher-research-findings.md
+      version_required: true
+    approval_question: Are these topic and search findings ready for downstream use?
+    approved_next:
+    - final_channel_strategy
+  final_channel_strategy:
+    type: runnable
+    role: channel-strategist
+    prerequisites:
+    - initial_channel_brief
+    - audience_research
+    - competitor_research
+    - topic_search_research
+    inputs:
+    - Approved initial channel brief.
+    - Approved audience, competitor, and topic research findings.
+    output:
+      artifact: 01-strategy/final-strategy.md
+      version_required: true
+      note: Preserve the approved initial brief and earlier versions separately.
+    approval_question: Do you approve this channel strategy?
+    approved_next:
+    - brand_direction
+  brand_direction:
+    type: runnable
+    role: brand-strategist
+    prerequisites:
+    - final_channel_strategy
+    inputs:
+    - Approved channel strategy and relevant research.
+    output:
+      artifact: 03-branding/brand-direction.md
+      version_required: true
+    approval_question: Do you approve the proposed brand direction?
+    approved_next:
+    - channel_name
+  channel_name:
+    type: runnable
+    role: channel-naming-specialist
+    prerequisites:
+    - final_channel_strategy
+    - brand_direction
+    inputs:
+    - Approved strategy and brand direction.
+    output:
+      artifact: 03-branding/channel-name-options.md
+      version_required: true
+    approval_question: Which specific name do you select from this shortlist?
+    review:
+      type: select_name
+      selected_value_required: true
+    approved_next:
+    - brand_copy
+  brand_copy:
+    type: runnable
+    role: brand-copywriter
+    prerequisites:
+    - final_channel_strategy
+    - brand_direction
+    - channel_name
+    inputs:
+    - Approved strategy
+    - brand direction
+    - and selected name.
+    output:
+      artifact: 03-branding/channel-copy.md
+      version_required: true
+    approval_question: Do you approve each required copy item?
+    review:
+      type: individual_items
+      required_items:
+      - short_description
+      - long_description
+      - banner_tagline
+      all_items_required: true
+      item_content_hash_required: true
+    approved_next:
+    - visual_direction
+  visual_direction:
+    type: runnable
+    role: brand-visual-designer
+    prerequisites:
+    - final_channel_strategy
+    - brand_direction
+    - channel_name
+    - brand_copy
+    inputs:
+    - Approved strategy
+    - brand direction
+    - name
+    - and copy.
+    output:
+      artifact: 03-branding/visual-direction.md
+      version_required: true
+    approval_question: Do you approve the proposed visual direction?
+    approved_next:
+    - logo
+  logo:
+    type: runnable
+    role: brand-visual-designer
+    prerequisites:
+    - brand_direction
+    - channel_name
+    - visual_direction
+    inputs:
+    - Approved brand direction
+    - selected name
+    - and visual direction.
+    output:
+      artifact: 03-branding/logo.png
+      version_required: true
+    approval_question: Do you approve this logo?
+    approved_next:
+    - banner
+  banner:
+    type: runnable
+    role: brand-visual-designer
+    prerequisites:
+    - brand_direction
+    - channel_name
+    - brand_copy
+    - visual_direction
+    - logo
+    inputs:
+    - Approved name
+    - visual direction
+    - logo
+    - and required banner tagline.
+    output:
+      artifact: 03-branding/banner.png
+      version_required: true
+    approval_question: Do you approve this banner?
+    approved_next:
+    - brand_package
+  brand_package:
+    type: runnable
+    role: workflow-assistant
+    purpose: Assemble a manifest for final leader review; this is coordination, not a new specialist persona.
+    prerequisites:
+    - final_channel_strategy
+    - brand_direction
+    - channel_name
+    - brand_copy
+    - visual_direction
+    - logo
+    - banner
+    inputs:
+    - All approved brand components and their exact versions and hashes.
+    output:
+      artifact: 03-branding/brand-package.md
+      version_required: true
+      manifest_hashes_required: true
+    approval_question: Do you approve the assembled brand package?
+    approved_next:
+    - content_ideation
+  content_ideation:
+    type: runnable
+    role: content-ideator
+    activation: leader_triggered
+    prerequisites:
+    - final_channel_strategy
+    - audience_research
+    - competitor_research
+    - topic_search_research
+    - brand_package
+    output:
+      artifact: 04-ideation/{round_id}/video-idea-shortlist.xlsx
+      version_required: true
+      round_id_required: true
+    review:
+      type: select_idea_ids
+      selection_minimum: 1
+      source: exact_submitted_workbook_version
+      decisions_recorded_in_idea_db: true
+      workbook:
+        sheet: Ideas
+        columns:
+        - Idea ID
+        - Working title
+        - Viewer need
+        - Angle
+        - Sources
+        - Assumptions / risks
+        - Leader decision / notes
+        required_nonempty:
+        - Idea ID
+        - Working title
+        - Viewer need
+        - Angle
+        - Sources
+        - Assumptions / risks
+        decision_column_must_be_blank: true
+        unique_id_per_round: true
+        formula_cells_allowed: false
+    approval_question: Which specific ideas should be explored further?
+    approved_next: []
+    after_decision: await_explicit_leader_request_for_next_round

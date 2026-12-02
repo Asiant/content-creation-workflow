@@ -1,0 +1,10 @@
+{
+  "decision": "approved",
+  "actor": "channel-leader",
+  "recorded_at_utc": "2026-11-28T19:09:48.225949+00:00",
+  "source_proposal": "workflow/fact-verification-specialist-proposal.md",
+  "source_proposal_sha256": "5bc6963719a820f41704475afd04d65177ce46ee2f112debe5b6b9526bfd9e90",
+  "approved_persona": "personas/fact-verification-specialist.md",
+  "approved_persona_sha256": "e894c8ada4797bc681178430d3f5791fe313294bbb743dcccd56893c220da4ad",
+  "scope": "Fact Verification Specialist persona and proposed checkpoints; graph and implementation require separate review."
+}

@@ -1,0 +1,13 @@
+{
+  "decision": "approved",
+  "actor": "channel-leader",
+  "recorded_at_utc": "2026-11-28T19:23:34.730600+00:00",
+  "scope": "Approved graph and guidance as the basis for further design; compatibility/adoption, schema, implementation, migration and video work require separate review and approval.",
+  "graph": "workflow/workflow-versions/video-workflow-0.1.0.yaml",
+  "graph_sha256": "931056d99d7df63f8f7853a6f5024d835d1102f8eef2e212220b5c6e97acf1b8",
+  "guidance": "workflow/workflow-versions/video-workflow-guidance-proposal.md",
+  "guidance_sha256": "d83dd5a757956943425891b187485065ad26159bb8522174bfb1eee8b991f2b0",
+  "source_graph": "workflow/video-workflow-proposed.yaml",
+  "source_guidance": "workflow/video-workflow-guidance-proposal.md",
+  "note": "The reviewed graph bytes retain their draft label; this receipt records approval as a design basis, not an implemented or deployable graph."
+}

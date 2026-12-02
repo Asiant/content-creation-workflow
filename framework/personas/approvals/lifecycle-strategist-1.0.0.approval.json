@@ -1,0 +1,10 @@
+{
+  "decision": "approved",
+  "actor": "channel-leader",
+  "recorded_at_utc": "2026-11-28T19:20:29.711202+00:00",
+  "source_proposal": "workflow/lifecycle-strategist-proposal.md",
+  "source_proposal_sha256": "d79de7bf7e27952038a4606d03ce1b5d11e5259edf8919a0b291c7b4e54144cc",
+  "approved_persona": "personas/lifecycle-strategist.md",
+  "approved_persona_sha256": "fcac477a7f675472447c2daba9da53213e6e214fe41cffe660f0b77f3fa3197b",
+  "scope": "Lifecycle Strategist persona and proposed checkpoint; graph and implementation require separate review."
+}

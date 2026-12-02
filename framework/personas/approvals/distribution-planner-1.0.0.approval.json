@@ -1,0 +1,10 @@
+{
+  "decision": "approved",
+  "actor": "channel-leader",
+  "recorded_at_utc": "2026-11-28T19:18:40.899410+00:00",
+  "source_proposal": "workflow/distribution-planner-proposal.md",
+  "source_proposal_sha256": "f40c95b82f1ddd2399113063b1ef3871fb0ce154d3b81bc275c30c5384b14a53",
+  "approved_persona": "personas/distribution-planner.md",
+  "approved_persona_sha256": "a44d122534e6441e25e3a14b8a7688c89344a6588697ffdbf891b948d28d0d0e",
+  "scope": "Distribution Planner persona and proposed checkpoint; graph and implementation require separate review."
+}

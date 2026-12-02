@@ -1,0 +1,10 @@
+{
+  "decision": "approved",
+  "actor": "channel-leader",
+  "recorded_at_utc": "2026-11-28T19:13:56.654198+00:00",
+  "source_proposal": "workflow/rights-permissions-specialist-proposal.md",
+  "source_proposal_sha256": "67cd12b21fbc68fcca6e05e80d69b988e6bb4b1526ec28cdb05964f18edf2cad",
+  "approved_persona": "personas/rights-permissions-specialist.md",
+  "approved_persona_sha256": "7bcd9f4a2d443d627e62f0a238e5510442568371fa4046c5a24f7042fe720289",
+  "scope": "Rights and Permissions Specialist persona and proposed checkpoint; graph and implementation require separate review."
+}

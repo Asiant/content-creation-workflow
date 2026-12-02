@@ -1,0 +1,10 @@
+{
+  "decision": "approved",
+  "actor": "channel-leader",
+  "recorded_at_utc": "2026-11-28T19:14:47.548000+00:00",
+  "source_proposal": "workflow/video-strategist-proposal.md",
+  "source_proposal_sha256": "d01d3677a0f5970cd832b8228c764afcd80a9142ef13a4f963e2133edccb3db5",
+  "approved_persona": "personas/video-strategist.md",
+  "approved_persona_sha256": "e48760bef1daeaeb0fdfa5d1f7fbcd070e7bc3c5d04e586685d568dfd27869b6",
+  "scope": "Video Strategist persona and proposed checkpoint; graph and implementation require separate review."
+}

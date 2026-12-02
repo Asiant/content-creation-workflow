@@ -1,0 +1,10 @@
+{
+  "decision": "approved",
+  "actor": "channel-leader",
+  "recorded_at_utc": "2026-11-28T19:16:14.370953+00:00",
+  "source_proposal": "workflow/video-scriptwriter-proposal.md",
+  "source_proposal_sha256": "ce84a83aca42f833a4ef31d1876b37a2955cf7e7add01eb5029f034e87ed9b07",
+  "approved_persona": "personas/video-scriptwriter.md",
+  "approved_persona_sha256": "b407542cede3a30ba6885933d65ba04fa4feb9832825fabfd91079af123fee30",
+  "scope": "Video Scriptwriter persona and proposed checkpoints; graph and implementation require separate review."
+}

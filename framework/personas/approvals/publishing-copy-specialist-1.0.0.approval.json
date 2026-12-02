@@ -1,0 +1,10 @@
+{
+  "decision": "approved",
+  "actor": "channel-leader",
+  "recorded_at_utc": "2026-11-28T19:17:43.409060+00:00",
+  "source_proposal": "workflow/publishing-copy-specialist-proposal.md",
+  "source_proposal_sha256": "ed4015dfe618bbcae5d782b9246247d46baa6bf372089f0b3e5a63c85339309e",
+  "approved_persona": "personas/publishing-copy-specialist.md",
+  "approved_persona_sha256": "26e8484c8b083559ec446940ec61fe7a047f8a7c94a69e66eb6bb4e5838fae57",
+  "scope": "Publishing Copy Specialist persona and proposed checkpoint; graph and implementation require separate review."
+}

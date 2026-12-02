@@ -1,0 +1,254 @@
+# DRAFT FOR LEADER REVIEW. Not approved, implemented, or executable by v0.5.0.
+# Policies require corresponding tested Python logic; YAML alone enforces nothing.
+workflow:
+  id: video-lifecycle-extension
+  version: 0.1.0-proposed
+  status: draft
+  scope: one_video_with_explicitly_triggered_repeated_cycles
+  parent_graph: separately_pinned_and_unchanged
+  graph_adoption: explicit_per_idea_after_compatibility_design_and_testing
+  guidance:
+    path: video-workflow-guidance-proposal.md
+    path_base: graph_directory
+    sha256: d83dd5a757956943425891b187485065ad26159bb8522174bfb1eee8b991f2b0
+    required: true
+  database: idea_local_workflow_db_with_proposed_additive_schema
+  artifact_root: 05-videos/{video_id}
+  snapshot_root: snapshots/video/{video_id}
+  entry: video_start
+
+policies:
+  human_led:
+    decision_maker: channel_leader
+    approval_scope: exact_submitted_version_or_bundle_and_item
+    silence_is_approval: false
+    preserve_previous_versions_and_decisions: true
+    script_drafting_requires_separate_explicit_authorization: true
+    production_requires_separate_explicit_authorization: true
+    external_actions: human_performed_and_individually_authorized
+    no_automatic_account_access_or_external_actions: true
+  prerequisites:
+    terms: [approved, submitted, explicitly_authorized, resolved, confirmed_published]
+    submitted_is_not_approved: true
+    resolved_conditional: approved_or_explicit_not_applicable_with_reason
+    unknown_or_missing_is_not_a_skip: true
+    invalid_or_flagged_inputs_block_reuse: true
+  decisions:
+    approve: follow_eligible_successors
+    changes: revise_same_step_and_resubmit
+    reject: pause_video_for_leader_direction
+    pause: pause_video_until_explicit_resume
+    revisit: validate_target_prerequisites_then_flag_transitive_dependents
+    reaffirm: explicit_leader_review_against_exact_prior_version
+    skip: explicit_not_applicable_decision_with_reason_when_allowed
+  versions:
+    snapshot_exact_submitted_bytes_and_bundle_manifest: true
+    preserve_versions_and_provenance: true
+    large_media: stream_copy_or_fail_safely_no_hash_only_substitute
+  parent_lineage:
+    require_current_parent_selection_event_and_exact_selected_id: true
+    pin_workbook_snapshot_version_and_hash: true
+    pin_channel_inputs_and_parent_graph: true
+    block_if_parent_selection_needs_review: true
+    upstream_revisit_flags_dependent_videos: true
+    derived_content_links_exact_source_video_and_lifecycle_decision: true
+  external_actions:
+    authorization_scope: [action, human_performer, platform_account, exact_artifacts, settings, timing, spend_if_applicable]
+    distinct_outcomes: [not_started, completed, failed, unverified]
+    authorization_is_not_completion: true
+    upload_or_schedule_is_not_publication: true
+    preserve_historical_external_events_on_revisit: true
+  safety_and_rights:
+    review_acceptance_is_not_legal_or_professional_clearance: true
+    insufficient_rights_or_consent_do_not_become_permission: true
+    unresolved_required_rights_or_safety_blocks_use: true
+  repetitions:
+    new_analysis_or_lifecycle_review_requires_explicit_request: true
+    new_video_or_derived_content_requires_explicit_request: true
+  path_safety:
+    allow_idea_relative_paths_only: true
+    reject_traversal_symlink_escapes_and_collisions: true
+
+steps:
+  video_start:
+    role: workflow-assistant
+    type: explicit_request
+    requires: [current_selected_idea_or_approved_derived_decision, valid_pinned_extension]
+    output: video.md
+    review: explicit_start_and_provenance
+    next: [video_brief]
+  video_brief:
+    role: video-strategist
+    requires: [video_start.approved]
+    output: 01-brief/video-brief.md
+    review: approve_exact_brief_and_confirm_format
+    next: [video_research]
+  video_research:
+    role: video-researcher
+    requires: [video_brief.approved]
+    output: 02-research/video-researcher-research-findings.md
+    review: approve_limited_research_input
+    next: [outline]
+  outline:
+    role: video-scriptwriter
+    requires: [video_brief.approved, video_research.approved]
+    output: 03-writing/outline.md
+    review: approve_exact_outline
+    next: [authorize_script_drafting]
+  authorize_script_drafting:
+    role: workflow-assistant
+    type: explicit_authorization
+    requires: [outline.approved]
+    review: authorize_script_drafting_only
+    next: [script_candidate]
+  script_candidate:
+    role: video-scriptwriter
+    requires: [authorize_script_drafting.explicitly_authorized]
+    output: 03-writing/script.md
+    review: submit_for_verification_not_script_approval
+    next: [script_fact_review]
+  script_fact_review:
+    role: fact-verification-specialist
+    requires: [script_candidate.submitted]
+    output: 03-writing/fact-verifier-verification-report.md
+    review: approve_report_for_exact_script_or_request_correction
+    next: [script_approval]
+  script_approval:
+    role: workflow-assistant
+    requires: [script_candidate.submitted, script_fact_review.approved]
+    review: separate_approval_of_exact_script_with_current_fact_report
+    next: [production_plan]
+  production_plan:
+    role: production-planner
+    requires: [script_approval.approved]
+    output: 04-production/production-plan.md
+    review: approve_exact_plan_and_decide_required_components
+    next: [authorize_production]
+  authorize_production:
+    role: workflow-assistant
+    type: explicit_authorization
+    requires: [production_plan.approved]
+    review: authorize_specific_production_tasks_and_resources
+    next: [visual_assets, voice_narration, thumbnail, edit_breakdown]
+  visual_assets:
+    role: footage-visual-assets-specialist
+    conditional: leader_decided_in_approved_plan
+    requires: [authorize_production.explicitly_authorized]
+    output: 04-production/footage/asset-manifest.md
+    review: approve_exact_asset_bundle_or_explicit_skip
+    next: [rough_cut]
+  voice_narration:
+    role: voice-narration-specialist
+    conditional: leader_decided_in_approved_plan
+    requires: [authorize_production.explicitly_authorized]
+    output: 04-production/voice/narration-manifest.md
+    review: select_voice_when_required_and_approve_audio_bundle_or_explicit_skip
+    next: [rough_cut]
+  edit_breakdown:
+    role: video-editor-assembler
+    requires: [authorize_production.explicitly_authorized]
+    output: 05-edit/edit-breakdown.md
+    review: review_material_plan_changes_and_missing_permissions
+    next: [rough_cut]
+  rough_cut:
+    role: video-editor-assembler
+    requires: [edit_breakdown.resolved, visual_assets.resolved, voice_narration.resolved]
+    output: 05-edit/rough-cut-manifest.md
+    review: approve_exact_draft_to_proceed_or_request_changes
+    next: [final_candidate]
+  final_candidate:
+    role: video-editor-assembler
+    requires: [rough_cut.approved]
+    output: 05-edit/final-candidate-manifest.md
+    review: submit_exact_render_and_asset_manifest_for_independent_checks
+    next: [final_fact_review, rights_review, accessibility_review]
+  final_fact_review:
+    role: fact-verification-specialist
+    requires: [final_candidate.submitted]
+    output: 06-reviews/final-fact-verification-report.md
+    review: approve_report_for_exact_candidate_and_scope
+    next: [final_render_approval]
+  rights_review:
+    role: rights-permissions-specialist
+    requires: [final_candidate.submitted]
+    output: 06-reviews/rights-permissions-specialist-review.md
+    review: approve_report_resolve_required_rights_and_consents
+    next: [final_render_approval]
+  accessibility_review:
+    role: accessibility-specialist
+    requires: [final_candidate.submitted]
+    output: 06-reviews/accessibility-specialist-review.md
+    review: approve_report_and_record_unresolved_findings
+    next: [final_render_approval]
+  final_render_approval:
+    role: workflow-assistant
+    requires: [final_candidate.submitted, final_fact_review.approved, rights_review.approved, accessibility_review.approved, required_rights_and_safety_resolved]
+    review: approve_exact_final_render_and_asset_manifest_separately
+    next: [publishing_copy]
+  thumbnail:
+    role: thumbnail-designer
+    conditional: leader_decided_in_approved_plan
+    requires: [authorize_production.explicitly_authorized]
+    output: 07-publishing/thumbnail-manifest.md
+    review: approve_exact_thumbnail_or_explicit_skip
+    next: [package_fact_review, package_rights_review, package_accessibility_review]
+  publishing_copy:
+    role: publishing-copy-specialist
+    requires: [final_render_approval.approved]
+    output: 07-publishing/publishing-copy.md
+    review: approve_exact_copy_and_proposed_settings
+    next: [package_fact_review, package_rights_review, package_accessibility_review]
+  package_fact_review:
+    role: fact-verification-specialist
+    requires: [publishing_copy.approved, thumbnail.resolved]
+    output: 06-reviews/package-fact-verification-report.md
+    review: approve_report_covering_exact_copy_and_thumbnail_claims
+    next: [publishing_package]
+  package_rights_review:
+    role: rights-permissions-specialist
+    requires: [publishing_copy.approved, thumbnail.resolved]
+    output: 06-reviews/package-rights-permissions-report.md
+    review: approve_report_and_resolve_required_copy_and_thumbnail_rights
+    next: [publishing_package]
+  package_accessibility_review:
+    role: accessibility-specialist
+    requires: [publishing_copy.approved, thumbnail.resolved]
+    output: 06-reviews/package-accessibility-report.md
+    review: approve_report_covering_exact_copy_and_thumbnail
+    next: [publishing_package]
+  publishing_package:
+    role: workflow-assistant
+    requires: [final_render_approval.approved, publishing_copy.approved, thumbnail.resolved, package_fact_review.approved, package_rights_review.approved, package_accessibility_review.approved, required_package_rights_and_safety_resolved]
+    output: 07-publishing/package-manifest.md
+    review: separately_approve_exact_final_package_with_component_provenance
+    next: [human_publication_action]
+  human_publication_action:
+    role: workflow-assistant
+    type: human_external_action_record
+    requires: [publishing_package.approved, action_specific_leader_authorization]
+    review: record_human_action_outcome_and_evidence_without_claiming_unverified_publication
+    next: [distribution_cycle, analysis_cycle, lifecycle_cycle]
+  distribution_cycle:
+    role: distribution-planner
+    activation: explicit_leader_request_or_explicit_skip
+    requires: [human_publication_action.confirmed_published]
+    output: 08-distribution/{cycle_id}/distribution-plan.md
+    review: approve_plan_then_separately_authorize_each_human_action
+    next: []
+  analysis_cycle:
+    role: performance-analyst
+    activation: explicit_leader_request
+    requires: [human_publication_action.confirmed_published]
+    output: 09-analysis/{cycle_id}/performance-analyst-report.md
+    review: approve_limited_report_or_request_changes
+    next: []
+  lifecycle_cycle:
+    role: lifecycle-strategist
+    activation: explicit_leader_request
+    requires: [human_publication_action.confirmed_published]
+    optional_inputs: [analysis_cycle.approved, rights_review.approved]
+    output: 10-lifecycle/{cycle_id}/lifecycle-decision-brief.md
+    review: select_exact_option_or_request_changes
+    options: [retain, monitor, update, repurpose, archive, retire, delete]
+    after_decision: await_explicit_leader_request_for_next_step
+    next: []

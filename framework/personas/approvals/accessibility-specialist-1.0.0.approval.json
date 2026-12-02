@@ -1,0 +1,10 @@
+{
+  "decision": "approved",
+  "actor": "channel-leader",
+  "recorded_at_utc": "2026-11-28T19:13:04.413171+00:00",
+  "source_proposal": "workflow/accessibility-specialist-proposal.md",
+  "source_proposal_sha256": "f5b78ef806e05ceb51a2e22caa181523091470aa535818123bd6d8a3cb7f2b4d",
+  "approved_persona": "personas/accessibility-specialist.md",
+  "approved_persona_sha256": "22ab521531e387071aff93c824c5ce7fc34f5a3cd197cbbcda5228962c23c0d0",
+  "scope": "Accessibility Specialist persona and proposed checkpoint; graph and implementation require separate review."
+}

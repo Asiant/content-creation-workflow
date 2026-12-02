@@ -1,0 +1,10 @@
+{
+  "decision": "approved",
+  "actor": "channel-leader",
+  "recorded_at_utc": "2026-11-28T19:08:21.700494+00:00",
+  "source_proposal": "workflow/video-editor-assembler-persona-proposal.md",
+  "source_proposal_sha256": "b5ba6960ca22ff21e2ee9e270215da0b2eb7a3604a3786b3d82898ba72d9db67",
+  "approved_persona": "personas/video-editor-assembler.md",
+  "approved_persona_sha256": "97ede5c0aaee65c4b01067f141551636e84249d9a1e2e36f84d1c2a96db15668",
+  "scope": "Video Editor / Assembler persona and proposed checkpoints. Specialist personas, workflow graph, storage and implementation require separate review."
+}

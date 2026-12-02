@@ -1,0 +1,10 @@
+{
+  "decision": "approved",
+  "actor": "channel-leader",
+  "recorded_at_utc": "2026-11-28T19:11:22.773198+00:00",
+  "source_proposal": "workflow/voice-narration-specialist-proposal.md",
+  "source_proposal_sha256": "a254242e8f2393fbb84b58837eeff755f3ff6f3df047aa3c387229f0fe365dc3",
+  "approved_persona": "personas/voice-narration-specialist.md",
+  "approved_persona_sha256": "c293197bce6e70d9ef05a1b7d3f389148692c491b76534a4db1708017fafeef6",
+  "scope": "Voice and Narration Specialist persona and proposed checkpoint; graph and implementation require separate review."
+}
