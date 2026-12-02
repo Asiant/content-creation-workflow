@@ -101,6 +101,29 @@ class SelectiveWorkspaceTests(unittest.TestCase):
         broken = copy.deepcopy(self.manifest); broken['files'][0]['size'] = True
         with self.assertRaises(ValueError): sw.validate_manifest(broken)
 
+    def test_incremental_hydrate_preserves_existing_work(self):
+        root = self.root/'work'; root.mkdir(); stage = self.root/'staging'; stage.mkdir()
+        (root/'workflow.db').write_bytes(self.data['db'])
+        result = sw.hydrate(self.manifest, self.payload, root, stage, ['workflow.db'], ['05-videos/video-001'])
+        self.assertEqual(result['already_present'], ['workflow.db'])
+        self.assertEqual(result['installed'], ['05-videos/video-001/video.mp4'])
+        self.assertEqual((root/'05-videos/video-001/video.mp4').read_bytes(), self.data['v1']+self.data['v2'])
+        (root/'workflow.db').write_bytes(b'local edits')
+        with self.assertRaisesRegex(ValueError, 'review rather than overwrite'):
+            sw.hydrate(self.manifest, self.payload, root, stage, ['workflow.db', 'notes/empty.txt'])
+        self.assertFalse((root/'notes/empty.txt').exists())
+        self.assertEqual((root/'workflow.db').read_bytes(), b'local edits')
+
+    def test_hydrate_rejects_symlink_and_sqlite_sidecars(self):
+        root = self.root/'work'; root.mkdir(); stage = self.root/'staging'; stage.mkdir()
+        (root/'workflow.db-wal').write_bytes(b'pending')
+        with self.assertRaisesRegex(ValueError, 'SQLite sidecars'): sw.hydrate(self.manifest, self.payload, root, stage, ['workflow.db'])
+        (root/'workflow.db-wal').unlink()
+        (root/'notes').symlink_to(self.root, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, 'Unsafe workspace directory'):
+            sw.hydrate(self.manifest, self.payload, root, stage, ['notes/empty.txt'])
+        self.assertFalse((self.root/'empty.txt').exists())
+
     def test_reconstructed_hash_checked_separately(self):
         broken = copy.deepcopy(self.manifest); broken['files'][1]['sha256'] = 'a'*64
         sw.validate_manifest(broken)

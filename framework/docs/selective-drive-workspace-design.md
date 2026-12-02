@@ -1,6 +1,6 @@
 # Selective Drive-backed workspace — proposed design, not implemented
 
-This is a design for an agent-operated project workspace, not a Drive filesystem or a completed implementation. Existing checkpoint commands do not implement it. Experimental **offline primitives only** are described in `selective-workspace-primitives.md`; dependency discovery, Drive save, completion records, adoption and the browsable current view are not implemented. Existing approval gates and one active person/session per project remain in force. Do not use this document as permission to modify or adopt a real project.
+This is a design for an agent-operated project workspace, not a Drive filesystem or a completed implementation. Existing checkpoint commands do not implement it. Experimental **offline primitives only** are described in `selective-workspace-primitives.md`; complete dependency discovery, Drive save, completion records, adoption and the browsable current view are not implemented. Existing approval gates and one active person/session per project remain in force. Do not use this document as permission to modify or adopt a real project.
 
 ## Intent
 

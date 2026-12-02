@@ -190,6 +190,55 @@ def materialize(manifest, payload_dir, destination, paths=(), prefixes=()):
             'scope': 'selected files only; task dependencies, workflow readiness and complete backup not established'}
 
 
+def hydrate(manifest, payload_dir, workspace_dir, staging_dir, paths=(), prefixes=()):
+    """Add verified selected files without replacing existing local work.
+
+    The caller must pause all writers. A failed installation retains its stage;
+    already-installed verified files are reported and never rolled back.
+    """
+    entries = select(manifest, paths, prefixes)
+    root = _safe_dir(workspace_dir); staging = _safe_dir(staging_dir); payload = _safe_dir(payload_dir)
+    for other in (staging, payload):
+        if other == root or other.is_relative_to(root) or root.is_relative_to(other):
+            fail('Workspace must not overlap staging or payload directories')
+    if 'workflow.db' in {e['path'] for e in entries}:
+        for suffix in ('-wal', '-shm', '-journal'):
+            sidecar = root/('workflow.db' + suffix)
+            if sidecar.exists() or sidecar.is_symlink(): fail('SQLite sidecars present; inspect and pause database writers')
+    temp_destination = staging / ('selective-hydrate-' + uuid.uuid4().hex)
+    materialize(manifest, payload, temp_destination, paths, prefixes)
+    existing = []; pending = []; installed = []
+    try:
+        # Preflight every destination before installing any files.
+        for item in entries:
+            rel = PurePosixPath(item['path']); cursor = root
+            for component in rel.parts[:-1]:
+                cursor = cursor/component
+                if cursor.is_symlink() or (cursor.exists() and not cursor.is_dir()): fail('Unsafe workspace directory: ' + item['path'])
+            target = root.joinpath(*rel.parts)
+            if target.is_symlink(): fail('Symlinked workspace file: ' + item['path'])
+            if target.exists():
+                # Stream through the same no-follow, stability-checked routine used by capture.
+                import selective_capture
+                if not target.is_file() or selective_capture._hash(target) != (item['size'], item['sha256']):
+                    fail('Existing local file differs; review rather than overwrite: ' + item['path'])
+                existing.append(item['path'])
+            else: pending.append(item['path'])
+        for path in pending:
+            rel = PurePosixPath(path); cursor = root
+            for component in rel.parts[:-1]:
+                cursor = cursor/component
+                if cursor.is_symlink() or (cursor.exists() and not cursor.is_dir()): fail('Unsafe workspace directory: ' + path)
+                if not cursor.exists(): cursor.mkdir()
+            _promote_noreplace(temp_destination.joinpath(*rel.parts), root.joinpath(*rel.parts))
+            installed.append(path)
+    except (ValueError, OSError) as exc:
+        raise ValueError('Hydration incomplete; retained stage ' + str(temp_destination) + '; installed=' + json.dumps(installed) + ': ' + str(exc)) from exc
+    return {'workspace': str(root), 'installed': installed, 'already_present': existing,
+            'retained_stage': str(temp_destination),
+            'scope': 'selected files only; task dependencies, workflow readiness and complete backup not established'}
+
+
 def read_json(path):
     p = Path(path)
     if p.is_symlink() or not p.is_file() or p.stat().st_size > 32 * 1024**2: fail('Invalid or oversized JSON file')
@@ -202,6 +251,7 @@ def main():
     v = sub.add_parser('validate'); v.add_argument('--inventory', required=True)
     p = sub.add_parser('plan'); p.add_argument('--inventory', required=True); p.add_argument('--path', action='append', default=[]); p.add_argument('--prefix', action='append', default=[])
     m = sub.add_parser('materialize'); m.add_argument('--inventory', required=True); m.add_argument('--payload-dir', required=True); m.add_argument('--destination', required=True); m.add_argument('--path', action='append', default=[]); m.add_argument('--prefix', action='append', default=[])
+    h = sub.add_parser('hydrate'); h.add_argument('--inventory', required=True); h.add_argument('--payload-dir', required=True); h.add_argument('--workspace-dir', required=True); h.add_argument('--staging-dir', required=True); h.add_argument('--path', action='append', default=[]); h.add_argument('--prefix', action='append', default=[]); h.add_argument('--writers-paused', action='store_true')
     c = sub.add_parser('compare'); c.add_argument('--baseline', required=True); c.add_argument('--observed', required=True)
     a = parser.parse_args()
     try:
@@ -214,7 +264,10 @@ def main():
             elif a.command == 'plan':
                 items = select(inventory, a.path, a.prefix)
                 result = {'files': items, 'total_bytes': sum(x['size'] for x in items), 'note': 'Explicit selection only; dependency completeness not established.'}
-            else: result = materialize(inventory, a.payload_dir, a.destination, a.path, a.prefix)
+            elif a.command == 'materialize': result = materialize(inventory, a.payload_dir, a.destination, a.path, a.prefix)
+            else:
+                if not a.writers_paused: fail('Confirm all workspace writers are paused')
+                result = hydrate(inventory, a.payload_dir, a.workspace_dir, a.staging_dir, a.path, a.prefix)
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (ValueError, OSError, json.JSONDecodeError) as exc:
         print('Error: ' + str(exc), file=sys.stderr); return 1

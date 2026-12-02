@@ -41,12 +41,19 @@ def _fingerprint(path):
 
 
 def _hash(path):
+    if not hasattr(os, 'O_NOFOLLOW'): workspace.fail('Safe no-follow open unavailable')
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | getattr(os, 'O_NONBLOCK', 0))
     h = hashlib.sha256(); size = 0
-    with path.open('rb') as f:
+    with os.fdopen(fd, 'rb') as f:
+        before = os.fstat(f.fileno())
+        if not stat.S_ISREG(before.st_mode) or before.st_size > workspace.MAX_FILE: workspace.fail('Invalid selected file')
         for block in iter(lambda: f.read(workspace.BLOCK), b''):
             size += len(block)
             if size > workspace.MAX_FILE: workspace.fail('Selected file exceeds size limit')
             h.update(block)
+        after = os.fstat(f.fileno())
+        if (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns) or size != before.st_size:
+            workspace.fail('Selected file changed while hashing')
     return size, h.hexdigest()
 
 
